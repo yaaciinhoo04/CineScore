@@ -1,0 +1,29 @@
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Tajawal:wght@400;700&display=swap');
+.stApp{background:radial-gradient(ellipse at top,#1b2547 0,#0a0e1c 55%) fixed}
+.stApp h1,.stApp h2,.stApp h3,.stApp h4,.stApp p,.stApp label,.stApp button,.stApp input,.stApp small{font-family:'Atkinson Hyperlegible','Tajawal',sans-serif}
+.block-container{max-width:1100px}
+.st-key-topbar{direction:ltr;border-bottom:1px solid #2a3358;padding-bottom:8px}
+.st-key-topbar [role=radiogroup]{justify-content:flex-end}
+.logo{font-size:1.5rem}.logo b,.gold{color:#F5B942}.logo small{display:block;font-size:.85rem;color:#F5B942}
+.hero{padding:56px 0 24px;animation:up .8s ease both}
+.hero h1{font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.15;max-width:15ch}
+.hero p{color:#b9c0d8;font-size:1.15rem;max-width:55ch}
+.eyebrow{color:#F5B942}
+.sign{display:inline-flex;gap:14px;align-items:center;margin-top:16px;padding:12px 20px;border:1px solid #F5B942;border-radius:16px;background:#F5B94214}
+.sign small{display:block;color:#b9c0d8}.sign strong{font-size:1.45rem;color:#F5B942}
+i{font-style:normal}
+.sign i,footer i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#F5B942;color:#0a0e1c;font-weight:700}
+.card,.result{background:#121933;border:1px solid #2a3358;border-radius:16px;padding:18px;box-shadow:0 12px 30px #0006;animation:up .6s ease both}
+.card{margin-bottom:8px;transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-4px);border-color:#F5B942}
+.card small{color:#b9c0d8}.card em{display:block;margin-top:8px;color:#F5B942;font-size:.9rem}
+.result{text-align:center}.result svg{width:220px;max-width:100%}
+.track,.ring{fill:none;stroke-width:9}.track{stroke:#2a3358}
+.ring{stroke:#F5B942;stroke-linecap:round;transform:rotate(-90deg);transform-origin:center;stroke-dasharray:10;stroke-dashoffset:var(--v);animation:fill 1.4s ease-out}
+.result text{fill:#fff;font-size:30px;font-weight:700;text-anchor:middle}.result text.of{font-size:13px;fill:#b9c0d8}
+.bar{height:14px;border-radius:8px;background:#56618c;margin:6px 0 14px}.bar.best{background:#F5B942}
+.stApp button[kind=primary]{min-height:48px;color:#0a0e1c;font-weight:700}
+footer{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:56px;padding:36px 16px;border-top:2px solid #F5B942}
+footer h2{color:#F5B942}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@keyframes fill{from{stroke-dashoffset:10}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
