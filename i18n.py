@@ -120,6 +120,7 @@ T = {
 "created": ("Created and developed by","Créé et développé par","فكرة وتطوير"),
 "tmdb_note": ("This product uses the TMDB API but is not endorsed or certified by TMDB.","Ce produit utilise l’API TMDB sans être approuvé ni certifié par TMDB.","يستخدم هذا المنتج واجهة TMDB البرمجية دون اعتماد أو مصادقة منها."),
 "data_note": ("Film data: TMDB 5000 dataset (Kaggle)","Données : TMDB 5000 (Kaggle)","بيانات الأفلام: مجموعة TMDB 5000 (Kaggle)"),
+"theme": ("Switch day or night mode","Changer le mode jour ou nuit","تبديل الوضع الليلي أو النهاري"),
 }
 AR_GENRES = dict(zip(
  "Action|Adventure|Animation|Comedy|Crime|Documentary|Drama|Family|Fantasy|Foreign|History|Horror|Music|Mystery|Romance|Science Fiction|TV Movie|Thriller|War|Western".split("|"),

@@ -1,8 +1,8 @@
 /* Arabic: right to left */
 .stApp{direction:rtl}
-:root{--sans:'Noto Sans Arabic','Inter',system-ui,sans-serif;--serif:'Noto Naskh Arabic','Playfair Display',serif}
+:root{--sans:'Noto Sans Arabic','Inter',system-ui,sans-serif}
 .stApp p,.stApp li{line-height:1.8}
-.stApp h1,.stApp h2,.stApp h3,.stApp h4,.hero-copy h1{line-height:1.45;letter-spacing:0}
+.stApp h1,.stApp h2,.stApp h3,.stApp h4,.stApp .hero-copy h1,.stApp .logo{line-height:1.45;letter-spacing:0}
 .stApp input,.stApp textarea{text-align:right}
 .stApp [data-testid="stNumberInputContainer"] input{direction:ltr}
 .stApp [data-testid="stWidgetLabel"]{justify-content:flex-start}

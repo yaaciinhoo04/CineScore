@@ -25,6 +25,7 @@ Never commit `secrets.toml`.
 | `ml.py` | Training, prediction, recommendations (original logic) |
 | `components.py`, `style.css`, `rtl.css` | Design |
 | `posters.py` | TMDB posters |
+| `theme.js`, `bg-dark.webp`, `bg-light.webp` | Day and night mode, backgrounds |
 | `i18n.py` | Three languages |
 | `films_clean.csv`, `films_reco.csv` | Data from the notebook |
 | `film_ids.csv` | TMDB id and vote count of each film, same row order |

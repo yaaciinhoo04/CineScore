@@ -1,6 +1,8 @@
 """CineScore, film rating and recommendation, by Yacine Belasri. Streamlit interface."""
+import base64
 import csv
 import io
+import json
 from html import escape
 
 import pandas as pd
@@ -12,7 +14,7 @@ from posters import api_key, poster_urls
 
 AUTHOR = "Yacine Belasri"
 VIEWS = ["home", "studio", "explore", "stats", "history", "about"]
-LANG_NAMES = {"en": "English", "fr": "Français", "ar": "العربية"}
+LANG_NAMES = {"en": "EN", "fr": "FR", "ar": "ع"}
 
 st.set_page_config(page_title=f"CineScore · {AUTHOR}", page_icon=str(ml.ROOT / "favicon.png"), layout="wide")
 s = st.session_state
@@ -47,16 +49,24 @@ def pick(film):
 css = (ml.ROOT / "style.css").read_text(encoding="utf-8")
 if s.lang == "ar":
     css += (ml.ROOT / "rtl.css").read_text(encoding="utf-8")
-st.html(f"<style>{css}</style>")
+images = "".join(f'--img-{m}:url("data:image/webp;base64,{base64.b64encode((ml.ROOT / f"bg-{m}.webp").read_bytes()).decode()}");'
+                 for m in ("dark", "light"))
+st.html(f"<style>:root{{{images}}}{css}</style>")
+
+# day / night switch: runs in the browser, so the page does not reload
+with st.container(key="themejs"):
+    options = json.dumps({"label": t("theme"), "rtl": s.lang == "ar"})
+    script = (ml.ROOT / "theme.js").read_text(encoding="utf-8").replace("OPTIONS", options)
+    st.html(f"<script>{script}</script>", unsafe_allow_javascript=True)
 
 # ---------- header ----------
 with st.container(key="topbar"):
     with st.container(key="brandrow", horizontal=True, vertical_alignment="center", horizontal_alignment="distribute"):
-        st.html(f'<div class="logo" dir="ltr">{icon("mark", "mark")}<span>Cine<b>Score</b></span></div>', width="content")
+        st.html(f'<div class="logo" dir="ltr">{icon("mark", "mark")}<span><span>Cine<b>Score</b></span><small>by {AUTHOR}</small></span></div>', width="content")
+        st.radio(t("nav_label"), VIEWS, key="view", horizontal=True, label_visibility="collapsed",
+                 format_func=lambda v: t(f"nav_{v}"), width="content")
         st.radio(t("lang_label"), LANGS, key="lang", horizontal=True, label_visibility="collapsed",
                  format_func=LANG_NAMES.get, width="content")
-    st.radio(t("nav_label"), VIEWS, key="view", horizontal=True, label_visibility="collapsed",
-             format_func=lambda v: t(f"nav_{v}"))
 st.query_params.update(lang=s.lang, view=s.view)
 
 
@@ -267,7 +277,7 @@ def stats():
     years = f"{int(df['year'].min())}–{LAST_YEAR}"
     facts = [(f"{len(df):,}", t("films")), (f"{AVG:.2f}", t("avg")),
              (f"{df['director'].nunique():,}", t("dirs")), (years, t("span"))]
-    st.html('<dl class="facts cards">' + "".join(f"<div><dd>{num(v)}</dd><dt>{k}</dt></div>" for v, k in facts) + "</dl>")
+    st.html('<dl class="facts">' + "".join(f"<div><dd>{num(v)}</dd><dt>{k}</dt></div>" for v, k in facts) + "</dl>")
 
     with st.container(border=True, key="ch_dist"):
         heading(t("dist"), t("dist_p"), 3)
